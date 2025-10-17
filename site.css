@@ -1,0 +1,184 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition: background .3s, color .3s;
+}
+
+/* DARK MODE */
+body.dark {
+  --bg:#0f1724;
+  --card:#0b1220;
+  --primary:#1f6feb;
+  --primary-dark:#0b2545;
+  --accent:#3b82f6;
+  --text:#d7e6ff;
+  --muted:#9fb4d9;
+}
+
+/* HEADER */
+header {
+  background: var(--primary);
+  color: white;
+  padding: 15px 25px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+header .brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+header h1 { margin:0; font-size:18px; letter-spacing:.6px }
+header p { margin:0; font-size:12px; opacity:.9 }
+.header-controls { display:flex; gap:8px; align-items:center; }
+
+/* DARK TOGGLE */
+.switch {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  font-size:13px;
+  color: #fff;
+}
+.switch input { display:none; }
+.switch .knob {
+  width:40px; height:22px; background:rgba(255,255,255,0.18);
+  border-radius:999px; position:relative; transition:all .25s;
+}
+.switch .knob::after {
+  content:""; position:absolute; width:18px; height:18px; background:white;
+  border-radius:50%; top:2px; left:2px; transition:all .25s;
+}
+body.dark .switch .knob { background: rgba(255,255,255,0.08); }
+body.dark .switch .knob::after { left:20px; background:#fff; }
+
+/* NAV */
+nav {
+  text-align: center;
+  background: var(--primary-dark);
+  padding: 10px;
+  position:relative;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+nav button {
+  margin: 5px;
+  background: var(--accent);
+  color:white;
+  border-radius:8px;
+  padding:10px 12px;
+  border:none;
+  cursor:pointer;
+  transition:transform .15s, opacity .2s;
+}
+nav button:active{ transform:translateY(1px) }
+nav button.hidden-btn { display:none; }
+
+/* ANIMATED SECTION TRANSITIONS */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+section {
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .28s ease, transform .28s ease;
+  will-change:opacity, transform;
+}
+section.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* responsive grid for dashboard */
+.grid {
+  display:grid;
+  gap:12px;
+}
+@media(min-width:720px){
+  .dashboard-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media(max-width:719px){
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+/* SHARED UI */
+.hidden { display: none !important; }
+input, select, textarea {
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background:transparent;
+  color:var(--text);
+}
+.card {
+  background: var(--card);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(2,6,23,0.06);
+}
+h2 {
+  color: var(--primary);
+  margin-top: 20px;
+}
+ul { list-style-type: none; padding: 0; margin:0; }
+li { margin: 4px 0; }
+
+/* blog */
+.blog-image { width:100%; height:160px; object-fit:cover; border-radius:8px; display:block; }
+
+/* institution modal */
+.modal-backdrop {
+  position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;
+  z-index:80; padding:20px;
+}
+.modal {
+  background:var(--card); border-radius:12px; max-width:720px; width:100%; padding:18px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.35);
+}
+
+/* forum */
+.forum-post { border-left:4px solid var(--accent); padding:10px; margin:8px 0; border-radius:6px; }
+
+/* small helpers */
+.row { display:flex; gap:10px; align-items:center; }
+.muted { color:var(--muted); font-size:13px; }
+
+/* footer */
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+/* smooth scrolling */
+html { scroll-behavior:smooth; }
+
+/* mobile: make inputs larger tap targets */
+@media(max-width:420px){
+  button { padding:12px 14px; }
+}
+
+/* subtle nav underline for active */
+nav button.active {
+  box-shadow: 0 6px 18px rgba(0,85,170,0.12);
+  transform:translateY(-2px);
+}
